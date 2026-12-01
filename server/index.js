@@ -4,9 +4,15 @@ const bcrypt = require('bcryptjs');
 const db = require('./db');
 
 const app = express();
-const PORT = 4000;
+const PORT = process.env.PORT || 4000;
+const allowedOrigins = (
+  process.env.FRONTEND_URL || 'http://localhost:3005,http://127.0.0.1:3005'
+)
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
-app.use(cors());
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 const validarPassword = (password) => {
@@ -128,5 +134,5 @@ app.post('/api/login', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`API corriendo en http://localhost:${PORT}`);
+  console.log(`API corriendo en el puerto ${PORT}`);
 });

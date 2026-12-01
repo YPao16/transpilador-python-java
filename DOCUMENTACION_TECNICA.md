@@ -193,3 +193,32 @@ Recomendación de prueba manual:
 - Traducir funciones y clases con mayor precisión.
 - Crear variables con tipos Java inferidos de manera más completa.
 - Gestionar configuración de puertos mediante variables de entorno.
+
+## 13. Despliegue en GitHub Pages y Render
+
+GitHub Pages solo aloja recursos estáticos, por lo que la interfaz se publica
+en Pages y la API se ejecuta en Render. El workflow
+`.github/workflows/deploy-pages.yml` compila el cliente con la ruta base del
+repositorio y obtiene la URL de la API desde la variable de Actions `API_URL`.
+Esta variable debe terminar en `/api/`.
+
+El archivo `render.yaml` describe el servicio de Express, fija `FRONTEND_URL`
+para CORS (solo el origen `https://ypao16.github.io`, sin la ruta del
+repositorio) y configura `DB_PATH` dentro del disco persistente `/var/data`.
+El servicio utiliza `process.env.PORT`, que es el puerto asignado por Render.
+El disco persistente evita perder los usuarios al reiniciar o volver a desplegar
+el servicio; el plan de Render que proporciona discos persistentes puede tener
+costo.
+
+Pasos de configuración:
+
+1. Crear un Blueprint en Render desde el repositorio y desplegar el servicio.
+2. Copiar la URL pública del servicio y añadir `/api/`.
+3. Guardarla como variable de repositorio `API_URL` en
+   **Settings → Secrets and variables → Actions → Variables**.
+4. Seleccionar **GitHub Actions** como origen en **Settings → Pages**.
+5. Ejecutar el workflow `Deploy GitHub Pages`.
+
+La URL inicial de Pages es
+`https://ypao16.github.io/transpilador-python-java/`. Si cambia el dominio o
+usuario, actualizar `FRONTEND_URL` en Render al origen, sin la ruta.

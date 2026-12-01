@@ -60,6 +60,37 @@ npm run build
 
 Los archivos generados se guardan en la carpeta `dist/`.
 
+## Despliegue público
+
+GitHub Pages publica el frontend estático. La API Express y la base SQLite
+requieren un servicio Node.js aparte; la configuración incluida usa Render
+con un disco persistente para que la base no se pierda al reiniciar.
+
+1. Sube el repositorio a GitHub.
+2. En Render, crea un **Blueprint** a partir del repositorio. Render detecta
+   [`render.yaml`](render.yaml) y crea la API. El plan configurado usa disco
+   persistente, que puede tener costo según el plan de Render.
+3. Espera el despliegue y copia la URL de la API, por ejemplo
+   `https://nombre-del-servicio.onrender.com/api/`.
+4. En GitHub, abre **Settings → Secrets and variables → Actions → Variables**
+   y crea la variable `API_URL` con esa URL completa, incluyendo `/api/`.
+5. En GitHub, abre **Settings → Pages** y selecciona **GitHub Actions** como
+   método de publicación.
+6. Ejecuta el workflow **Deploy GitHub Pages** en la pestaña **Actions**, o
+   sube un nuevo commit a `main`.
+7. La página estará disponible en
+   `https://ypao16.github.io/transpilador-python-java/`.
+
+El workflow [`deploy-pages.yml`](.github/workflows/deploy-pages.yml) compila
+Webpack con la ruta base necesaria para GitHub Pages y exige que `API_URL`
+esté configurada antes de publicar. `DB_PATH` está preconfigurada en [`render.yaml`](render.yaml). `FRONTEND_URL`
+debe ser el origen del sitio (dominio sin ruta), por ejemplo
+`https://ypao16.github.io`; actualízala en Render si cambia el usuario o
+dominio de GitHub Pages.
+
+Para desarrollo local, `npm run api` y `npm start` siguen usando los puertos
+4000 y 3005, respectivamente.
+
 ## Uso rápido
 
 1. Registra un usuario desde la pestaña **Crear Cuenta**.

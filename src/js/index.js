@@ -5,7 +5,7 @@ import { Validador } from './validador.js';
 import { TranspiladorPythonJava, TranspiladorJavaPython } from './transpilador.js';
 import { UI } from './ui.js';
 
-const API_URL = 'http://localhost:4000/api/';
+const API_URL = process.env.API_URL || 'http://localhost:4000/api/';
 
 const EJEMPLO_JAVA = `public class Main {
     public static void main(String[] args) {
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       })
       .catch(() => {
-        UI.mostrarAlerta('No se pudo conectar con la API (http://localhost:4000).', 'error');
+        UI.mostrarAlerta('No se pudo conectar con la API. Intenta nuevamente más tarde.', 'error');
       });
   });
 

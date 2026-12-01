@@ -6,6 +6,7 @@
   "scripts": {
     "start": "webpack serve --mode development",
     "build": "webpack --mode production",
+    "build:pages": "webpack --mode production --env pages",
     "api": "node server/index.js"
   },
   "dependencies": {

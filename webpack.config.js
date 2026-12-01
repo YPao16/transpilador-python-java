@@ -1,11 +1,13 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const webpack = require('webpack');
 
-module.exports = {
+module.exports = (env = {}) => ({
   entry: './src/js/index.js',
   output: {
     path: path.resolve(__dirname, 'dist'),
     filename: 'bundle.js',
+    publicPath: env.pages ? '/transpilador-python-java/' : 'auto',
     clean: true
   },
   module: {
@@ -27,6 +29,11 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: './public/index.html',
       filename: 'index.html'
+    }),
+    new webpack.DefinePlugin({
+      'process.env.API_URL': JSON.stringify(
+        process.env.API_URL || 'http://localhost:4000/api/'
+      )
     })
   ],
   devServer: {
@@ -35,4 +42,4 @@ module.exports = {
     open: true
   },
   mode: 'development'
-};
+});
