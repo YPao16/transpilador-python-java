@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transpilador Python ↔ Java</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="titulo-transpilador">Transpilador <span>Python</span> ➔ <span>Java</span></h1>
+    </header>
+
+    <div id="alert-box" class="alert hidden"></div>
+
+    <section id="auth-view" class="auth-card">
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab-btn active" type="button">Iniciar Sesión</button>
+        <button id="tab-register" class="tab-btn" type="button">Crear Cuenta</button>
+      </div>
+
+      <form id="auth-form" class="auth-form">
+        <div class="form-group">
+          <label for="auth-user">Usuario</label>
+          <input id="auth-user" type="text" placeholder="Escribe tu usuario" />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-pass">Contraseña</label>
+          <div class="password-field">
+            <input id="auth-pass" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" />
+            <button id="btn-peek-pass" class="password-peek" type="button" aria-label="Mostrar contraseña por un segundo">Ver</button>
+          </div>
+        </div>
+
+        <div id="confirm-pass-group" class="form-group hidden">
+          <label for="auth-pass-confirm">Confirmar contraseña</label>
+          <div class="password-field">
+            <input id="auth-pass-confirm" type="password" placeholder="Repite tu contraseña" autocomplete="new-password" />
+            <button id="btn-peek-confirm" class="password-peek" type="button" aria-label="Mostrar confirmación por un segundo">Ver </button>
+          </div>
+        </div>
+
+        <p id="password-hint" class="password-hint hidden">
+          Usa al menos 6 caracteres, una mayúscula y un carácter especial.
+        </p>
+
+        <button id="btn-auth-submit" class="btn btn-primary" type="submit">Iniciar Sesión</button>
+      </form>
+    </section>
+
+    <div id="transpilador-view" class="hidden">
+      <div class="session-bar">
+        <span id="usuario-activo"></span>
+        <button id="btn-logout" class="btn-small" type="button">Cerrar Sesión</button>
+      </div>
+
+      <main class="editor-grid">
+        <section class="editor-panel">
+          <div class="panel-header">
+            <label id="label-entrada" for="python-code">Código Fuente (Python)</label>
+            <button id="btn-ejemplo" class="btn-small" type="button">Cargar Ejemplo</button>
+          </div>
+          <textarea id="python-code" placeholder="Escribe o pega tu código Python aquí..."></textarea>
+        </section>
+
+        <section class="editor-panel">
+          <div class="panel-header">
+            <label id="label-salida" for="java-code">Código Resultante (Java)</label>
+            <button id="btn-copiar" class="btn-small" type="button">Copiar código resultante</button>
+          </div>
+          <textarea id="java-code" readonly placeholder="Aquí aparecerá el código Java transpilado..."></textarea>
+        </section>
+      </main>
+
+      <footer class="controls">
+        <button id="btn-transpilar" class="btn btn-primary" type="button">Transpilar Código</button>
+        <button id="btn-cambiar-direccion" class="btn btn-secondary" type="button">Cambiar a: Java ➔ Python</button>
+        <button id="btn-limpiar" class="btn btn-secondary" type="button">Limpiar Formulario</button>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
