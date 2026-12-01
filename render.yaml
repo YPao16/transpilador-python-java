@@ -2,17 +2,11 @@ services:
   - type: web
     name: transpilador-python-java-api
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm run api
     envVars:
       - key: NODE_ENV
         value: production
-      - key: DB_PATH
-        value: /var/data/usuarios.db
       - key: FRONTEND_URL
         value: https://ypao16.github.io
-    disk:
-      name: usuarios-data
-      mountPath: /var/data
-      sizeGB: 1
